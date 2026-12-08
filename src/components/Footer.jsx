@@ -1,67 +1,163 @@
+
 import { motion } from 'framer-motion'
 import './Footer.css'
 
-const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+const scrollTo = (id) => {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+}
 
 const socials = [
-  { name: 'Instagram', href: '#', svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg> },
-  { name: 'Facebook',  href: '#', svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M15 8h-2c-1.1 0-2 .9-2 2v2H9v3h2v7h3v-7h2.2l.8-3H14v-1.6c0-.6.4-1 1-1h2V8z" strokeLinejoin="round"/><circle cx="12" cy="12" r="10"/></svg> },
-  { name: 'Twitter',   href: '#', svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M21 5.5c-.7.3-1.5.6-2.3.7.8-.5 1.5-1.3 1.8-2.3-.8.5-1.6.8-2.5 1-.7-.8-1.8-1.3-2.9-1.3-2.2 0-4 1.8-4 4 0 .3 0 .6.1.9-3.3-.2-6.3-1.8-8.3-4.2-.3.6-.5 1.3-.5 2 0 1.4.7 2.6 1.8 3.3-.7 0-1.3-.2-1.8-.5v.1c0 1.9 1.4 3.5 3.2 3.9-.3.1-.7.1-1 .1-.3 0-.5 0-.7-.1.5 1.6 2 2.7 3.7 2.8-1.4 1.1-3.1 1.7-5 1.7-.3 0-.6 0-1-.1 1.8 1.2 4 1.8 6.3 1.8 7.5 0 11.6-6.2 11.6-11.6v-.5c.8-.6 1.5-1.3 2-2.1z" strokeLinejoin="round"/></svg> },
-  { name: 'YouTube',   href: '#', svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5l5 2.5-5 2.5v-5z" fill="currentColor" stroke="none"/></svg> },
+  {
+    name: 'Instagram',
+    href: 'https://instagram.com/',
+    icon: <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+  },
+  {
+    name: 'Facebook',
+    href: 'https://facebook.com/',
+    icon: <svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a5 5 0 0 0-5 5v3H6v4h3v6h4v-6h3l1-4h-4V9a1 1 0 0 1 1-1z"/></svg>
+  },
+  {
+    name: 'Twitter',
+    href: 'https://x.com/',
+    icon: <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.4L1.8 2h6.5l4.5 6.7L18.9 2zm-1.1 18h1.7L7.2 3.9H5.4L17.8 20z"/></svg>
+  },
+  {
+    name: 'YouTube',
+    href: 'https://youtube.com/',
+    icon: <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>
+  }
+]
+
+const footerLinks = [
+  {
+    title: 'Discover',
+    links: [
+      { label: 'Villas & Suites', id: 'rooms' },
+      { label: 'Amenities', id: 'amenities' },
+      { label: 'Experiences', id: 'experience' },
+      { label: 'Guest Stories', id: 'reviews' }
+    ]
+  },
+  {
+    title: 'Our Story',
+    links: [
+      { label: 'About Sereno', href: '#about' },
+      { label: 'Sustainability', href: '#sustainability' },
+      { label: 'Careers', href: '#careers' },
+      { label: 'Press & Media', href: '#press' }
+    ]
+  }
 ]
 
 export default function Footer() {
   return (
-    <footer>
-      <div className="footer-top">
+    <footer className="sereno-footer">
+
+      <div className="footer-main">
+
         <div className="footer-brand">
-          <span className="footer-logo">SERENO</span>
-          <p>A desert oasis resort in Jaisalmer. Quiet luxury, locally rooted, since 2016.</p>
+          <span className="footer-eyebrow">A DESERT SANCTUARY</span>
+
+          <h2 className="footer-logo">SERENO<span>.</span></h2>
+
+          <p className="footer-description">
+            An intimate desert escape in the golden heart of Jaisalmer.
+            Discover a slower rhythm, thoughtful hospitality and
+            the quiet beauty of Rajasthan.
+          </p>
+
           <div className="footer-socials">
-            {socials.map(s => (
-              <motion.a key={s.name} href={s.href} aria-label={s.name}
-                whileTap={{ scale: 0.9 }}
-                whileHover={{ scale: 1.1, backgroundColor: 'var(--terracotta)', borderColor: 'var(--terracotta)', color: '#fff' }}
-                transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-              >{s.svg}</motion.a>
+            {socials.map((social, index) => (
+              <motion.a
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.name}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.08 }}
+                whileHover={{ y: -5, scale: 1.08 }}
+                whileTap={{ scale: 0.92 }}
+              >
+                {social.icon}
+              </motion.a>
             ))}
           </div>
         </div>
 
-        <div className="footer-col">
-          <h4>Stay</h4>
-          <ul>
-            {[['rooms','Villas & Suites'],['amenities','Amenities'],['experience','Experiences'],['reviews','Reviews']].map(([id, label]) => (
-              <li key={id}><button onClick={() => scrollTo(id)}>{label}</button></li>
-            ))}
-          </ul>
+        {footerLinks.map((group) => (
+          <div className="footer-col" key={group.title}>
+            <h4>{group.title}</h4>
+            <ul>
+              {group.links.map((link) => (
+                <li key={link.label}>
+                  {link.id ? (
+                    <button onClick={() => scrollTo(link.id)}>
+                      {link.label}
+                    </button>
+                  ) : (
+                    <a href={link.href}>{link.label}</a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        <div className="footer-col footer-contact">
+          <h4>Find Us</h4>
+
+          <p className="footer-location">
+            Sam Road,<br />
+            Jaisalmer, Rajasthan<br />
+            India — 345001
+          </p>
+
+          <a href="tel:+919847088100" className="footer-contact-link">
+            +91 98470 88100
+          </a>
+
+          <a href="mailto:stay@sereno.in" className="footer-contact-link">
+            stay@sereno.in
+          </a>
+
+          <a
+            href="https://maps.google.com/?q=Sam+Road+Jaisalmer"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-directions"
+          >
+            GET DIRECTIONS ↗
+          </a>
         </div>
 
-        <div className="footer-col">
-          <h4>Resort</h4>
-          <ul>
-            <li><a href="#">About Sereno</a></li>
-            <li><a href="#">Sustainability</a></li>
-            <li><a href="#">Careers</a></li>
-            <li><a href="#">Press</a></li>
-          </ul>
-        </div>
+      </div>
 
-        <div className="footer-col">
-          <h4>Visit Us</h4>
-          <ul>
-            <li><span>Sam Road, Jaisalmer</span></li>
-            <li><span>Rajasthan 345001</span></li>
-            <li><a href="tel:+919847088100">+91 98470 88100</a></li>
-            <li><a href="mailto:stay@sereno.in">stay@sereno.in</a></li>
-          </ul>
-        </div>
+      <div className="footer-quote">
+        <span>THE ART OF SLOW LIVING</span>
+        <p>Find your moment of stillness.</p>
       </div>
 
       <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} Sereno Resort. All rights reserved. Built by <strong>VertexFlow Digital Solutions</strong>.</p>
-        <p className="footer-tag">🌵 Quiet Luxury, Jaisalmer</p>
+        <p>
+          © {new Date().getFullYear()} SERENO RESORT. ALL RIGHTS RESERVED.
+        </p>
+
+        <p className="footer-credit">
+          Crafted with intention by <strong>VertexFlow Digital Solutions</strong>
+        </p>
+
+        <a href="#" onClick={(e) => {
+          e.preventDefault()
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        }}>
+          BACK TO TOP ↑
+        </a>
       </div>
+
     </footer>
   )
 }
